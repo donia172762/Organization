@@ -1,0 +1,109 @@
+//we need to write this in reporte with deteles 
+regdes(1 bit)// to red from register 
+0 > Rx
+1 > R7
+
+regw(1 bit)//write on register
+0 > no write on regester 
+1 > write on register
+ 
+extenop(1 bit)// extend operation 
+0 > zero extention immediate 5 
+1 > sign extention immediate 5
+
+Bsel(2 bits)//addressing modes because thier is 4 opitions 
+//all of this (one of theme will be the output as a result of this mux)
+00 > Busz
+01 > imm5 //explain zero and sign 
+10 >  imm11
+11 > imm2,imm3
+
+memoW(1 bit)// as store 
+//when the sellect .......... we need to explane the results 
+0 > no write on memoty 
+1 > write on memory
+
+memoR(1 bit)//to loud or read from memory 
+0 > no read from memory 
+1 > reade frome memory 
+
+wrBdonREG(2 bits)//
+00 > ROO //alu result
+01 > D //Data memory 
+10 > pc+2 //explain the byte and +2
+11 > not consider
+///////////////////////////////////////
+regdes_regw_extenop_Bsel_memoW_memoR_wrBdonREG
+.................................................................
+ADDI Rx = Ry + sign_extend(Imm5) Op = 6 x y Imm5
+  ADDI > op =6 (Rx,Ry,sign_extend(Imm5))//Rx as distination 
+//imm5 > sign_extend
+0_1_1_01_0_0_00  >>>> 0_1101_0000B >>>>> 0x0d0
+-----------------------------------------------------------------
+ANDI Rx = Ry & zero_extend(Imm5) Op = 2 x y Imm5
+ ANDI > op =2(Rx,Ry,zero_extend(Imm5))
+0_1_0_01_0_0_00 >>>>> 0_1001_0000B >>>>> 0x090
+-----------------------------------------------------------------
+CANDI Rx = ~Ry & zero_extend(Imm5) Op = 3 x y Imm5
+ CANDI > op=3(Rx,Ry,zero_extend(Imm5))
+0_1_0_01_0_0_00 >>>>>> 0_1001_0000B >>>>> 0x090
+-----------------------------------------------------------------
+ORI Rx = Ry | zero_extend(Imm5) Op = 4 x y Imm5
+ ORI  > op=4(Rx,Ry,zero_extend(Imm5))
+0_1_0_01_0_0_00 >>>>>> 0_1001_0000B >>>> 0x090
+-----------------------------------------------------------------
+XORI Rx = Ry ^ zero_extend(Imm5) Op = 5 x y Imm5
+ XORI > op=5(Rx,Ry,zero_extend(Imm5))
+0_1_0_01_0_0_00 >>>>>> 0_1001_0000B >>>> 0x090
+-----------------------------------------------------------------
+NADDI Rx = –Ry + sign_extend(Imm5) Op = 7 x y Imm5
+  NADDI > op=7(Rx,Ry,sign_extend(Imm5))
+0_1_1_01_0_0_00 >>>>>> 0_1101_0000B >>>> 0x0d0
+-----------------------------------------------------------------
+SEQI Rx = (Ry == sign_extend(Imm5)) Op = 8 x y Imm5
+SEQI  > op=8(Rx,Ry,sign_extend(Imm5))
+0_1_1_01_0_0_00 >>>>>> 0_1101_0000 >>>> 0x0d0
+------------------------------------------------------------------
+SLTI Rx = (Ry < sign_extend(Imm5)) Op = 9 x y Imm5
+SLTI > op =9(Rx,Ry,sign_extend(Imm5))
+0_1_1_01_0_0_00 >>>>>> 0_1101_0000B >>>> 0x0d0
+------------------------------------------------------------------
+regdes_regw_extenop_Bsel_memoW_memoR_wrBdonREG
+LW Rx  4byte MEM[Ry +sign_extend(Imm5)] Op = 18 x y Imm5
+LW (Rx,memory
+0_1_1_01_0_1_01   >>>>> 0_1101_0101B >>>> 0x0d5
+------------------------------------------------------------------
+SW MEM[Ry + sign_extend({Imm3,Imm2})] Op = 19 Imm3 y z Imm2
+ 4byte Rz
+SW 
+0_0_1_11_1_0_01  >>>>>> 0_0111_1001B >>>> 0x079
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

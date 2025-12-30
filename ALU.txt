@@ -1,0 +1,104 @@
+-----------
+---------------------------------
+pcCU (2 bit)
+00>zero_extend(pc+2)
+01>PC = PC + sign_extend(Imm5<<1)
+10>: PC = PC + sign_extend(Imm11<<1)
+11>
+
+
+
+
+
+cu signal
+----------------------------------
+regdes (1 bit)//register distinayion
+0>Rx
+1>R7
+
+
+----------------
+Bsel (2 bit)
+00>Busz
+
+01>go to mux
+   extenop (1 bit)
+    {
+    0>zero_extend_imm5
+    1>sign_extend_imm5
+    }
+10>sign_extend(imm11>>1)
+11>go to mux
+   im2,3 (1 bit)
+    {
+    0>sign_extend_imm2
+    1>sign_extend_imm3
+    }
+___
+----------------------
+memoW(1 bit)
+0>no write
+1>write
+------------------------
+memoR(1 bit)
+0>no read
+1>read
+-----------------------
+wrBdonREG (2 bit)
+00>ALU result
+01>Date memory
+10>pc+2
+
+--------------------------
+_________________
+regw
+0> no w
+1> write
+--------------------------------
+  regdes _ Bsel _ extenop _ im2,3 _ memoW _ memoR _ wrBdonREG _ regw
+operation->
+
+AND  Op = 0  Rx Ry Rz 
+             
+0 00 X X 1 0 00 1
+              
+CAND  Op = 0 Rx Ry Rz 
+
+OR   Op = 0 Rx Ry Rz 
+
+XOR Op = 0 Rx Ry Rz 
+
+
+////////////////////////////////////////
+ALUOP->
+______
+              aluop                ADDRESS IN HAXADICIMAL
+1_ and        (0000)    00000 00 ->0x00
+2_xor         (0001)    00000 11 -> 0x03
+3_OR          (0010)    00000 10 ->0x02
+4_CAND        (0011)    00000 01 ->0x01
+5_ADD         (0100)    00001 00 ->0x04
+6_SEQ         (0101)    00001 10 ->0x06
+7_NADD        (0110)    00001 01 ->0x05
+8_SLT         (0111)    00001 11 ->0x07
+9_SRA         (1000)    01100  00 ->0x30  
+10_SRL        (1001)    01011  00->0x2c
+11_SLL        (1010)    01010  00->0x28
+12_ROR        (1011)    01101  00->0x34
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 

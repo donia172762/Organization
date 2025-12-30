@@ -1,0 +1,38 @@
+//we need to write this in reporte with deteles 
+regdes(1 bit)// to red from register 
+0 > Rx
+1 > R7
+
+regw(1 bit)//write on register
+0 > no write on regester 
+1 > write on register
+ 
+extenop(1 bit)// extend operation 
+0 > zero extention immediate 5 
+1 > sign extention immediate 5
+
+im2,3(1 bit)// extend operation of immediate 2,3
+0 > sign extention immediate 2 
+1 > sign extention immediate 3
+
+Bsel(2 bits)//addressing modes because thier is 4 opitions 
+//all of this (one of theme will be the output as a result of this mux)
+00 > Busz
+01 > imm5 //explain zero and sign 
+10 > imm2,imm3 
+11 > imm11
+
+memoW(1 bit)// as store 
+//when the sellect .......... we need to explane the results 
+0 > no write on memoty 
+1 > write on memory
+
+memoR(1 bit)//to loud or read from memory 
+0 > no read from memory 
+1 > reade frome memory 
+
+wrBdonREG(2 bits)//
+00 > ROO //alu result
+01 > D //Data memory 
+10 > pc+2 //explain the byte and +2
+11 > not consider 
